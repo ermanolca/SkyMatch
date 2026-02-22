@@ -1,0 +1,397 @@
+PROJECT: AI-Powered Social Astrology Platform
+
+⸻
+
+📌 1. PRODUCT VISION
+
+Goal
+
+Build a scalable, AI-driven social astrology platform that:
+	•	Generates personalized daily astrology insights
+	•	Matches users based on astrological compatibility
+	•	Provides technical astrology tools for advanced users
+	•	Enables real-time social interaction
+	•	Runs on a Python monorepo architecture
+
+Positioning
+
+Hybrid of:
+	•	AI horoscope engine
+	•	Social compatibility platform
+	•	Technical astrology toolkit
+
+⸻
+
+🎯 2. CORE FEATURES
+
+⸻
+
+2.1 User & Identity
+
+Features
+	•	User registration (email/password)
+	•	OAuth login (Google, Apple — later)
+	•	Birth data collection:
+	•	Date
+	•	Time
+	•	Location
+	•	Profile management
+	•	Privacy settings
+	•	JWT authentication
+	•	Account deletion
+
+MVP Priority: ✅ HIGH
+
+⸻
+
+2.2 Astrology Engine
+
+Features
+
+MVP
+	•	Natal chart calculation
+	•	Planet positions
+	•	Houses
+	•	Major aspects
+	•	Daily transits
+
+Growth
+	•	Synastry charts
+	•	Composite charts
+	•	Progressions
+	•	Solar return
+	•	Advanced aspect filtering
+
+Technical Notes
+	•	Use pyswisseph (low-level accuracy)
+	•	Build internal wrapper library
+	•	Cache heavy calculations
+
+MVP Priority: ✅ VERY HIGH (core IP)
+
+⸻
+
+2.3 AI Content Engine
+
+Features
+
+Personalized Content
+	•	Daily horoscope
+	•	Weekly horoscope
+	•	Transit explanations
+	•	Compatibility interpretations
+
+General Content
+	•	Zodiac daily overview
+	•	Astro weather
+	•	Major sky events
+
+Pipeline
+
+Astro Data → Feature Builder → Prompt Builder → LLM → Post-process → Cache
+
+Requirements
+	•	Prompt versioning
+	•	Response caching
+	•	Fallback templates
+	•	Rate limiting
+
+MVP Priority: ✅ VERY HIGH (engagement driver)
+
+⸻
+
+2.4 Compatibility & Matching Engine
+
+Features
+
+MVP
+	•	Element compatibility
+	•	Sun/Moon matching
+	•	Basic synastry score
+	•	Match candidate list
+
+Growth
+	•	Full synastry scoring
+	•	ML-based compatibility
+	•	Behavioral matching
+	•	Smart ranking
+
+Output
+	•	Compatibility score (0–100)
+	•	Compatibility breakdown
+	•	Match recommendations
+
+MVP Priority: ✅ HIGH
+
+⸻
+
+2.5 Social Layer
+
+Features
+
+MVP
+	•	User discovery
+	•	Like system
+	•	Match list
+	•	1:1 chat (WebSocket)
+	•	Message persistence
+
+Growth
+	•	Stories/feed
+	•	Comments & reactions
+	•	Group rooms
+	•	Voice/video (future)
+
+Technical
+	•	WebSocket gateway
+	•	Redis pub/sub
+	•	Message queue for persistence
+
+MVP Priority: ✅ HIGH
+
+⸻
+
+2.6 Technical Astrology Tools
+
+Features
+
+MVP
+	•	Natal chart viewer (wheel)
+	•	Transit viewer
+	•	Aspect grid
+	•	Ephemeris view
+
+Growth
+	•	Synastry wheel
+	•	Composite charts
+	•	Progressed charts
+	•	Custom orb settings
+	•	Advanced filters
+
+Target Users
+	•	Power users
+	•	Astrology enthusiasts
+	•	Semi-professionals
+
+MVP Priority: 🟡 MEDIUM (but strong differentiator)
+
+⸻
+
+2.7 Notifications
+
+Features
+	•	Daily horoscope push
+	•	Match notifications
+	•	Message notifications
+	•	Weekly summary
+
+MVP Priority: 🟡 MEDIUM
+
+⸻
+
+🏗️ 3. MONOREPO PROJECT STRUCTURE
+
+astro-platform/
+│
+├── apps/
+│   ├── api-gateway/
+│   ├── user-service/
+│   ├── astrology-service/
+│   ├── ai-content-service/
+│   ├── matching-service/
+│   ├── social-service/
+│   └── notification-service/
+│
+├── libs/
+│   ├── astrology-core/
+│   ├── ai-prompts/
+│   ├── auth/
+│   ├── common/
+│   └── events/
+│
+├── ml/
+│   ├── models/
+│   └── pipelines/
+│
+├── infra/
+│   ├── docker/
+│   ├── k8s/
+│   └── terraform/
+│
+└── docs/
+
+🧰 4. TECH STACK
+
+Backend
+	•	Python 3.12+
+	•	FastAPI
+	•	Pydantic
+	•	SQLAlchemy (or SQLModel)
+	•	Dapper equivalent mindset (lean ORM usage)
+
+Databases
+
+PostgreSQL
+	•	users
+	•	profiles
+	•	matches
+	•	subscriptions
+
+MongoDB
+	•	AI content cache
+	•	social feed
+	•	chat messages (optional)
+
+Redis
+	•	caching
+	•	pub/sub
+	•	rate limiting
+	•	queues
+
+⸻
+
+Astrology
+	•	pyswisseph
+	•	flatlib (optional)
+	•	custom wrapper (recommended)
+
+⸻
+
+Realtime
+	•	WebSocket (FastAPI)
+	•	Redis pub/sub
+	•	Background workers
+
+⸻
+
+AI
+	•	Hosted LLM (initial)
+	•	Prompt templates
+	•	Future fine-tuning pipeline
+
+⸻
+
+🗺️ 5. MVP SCOPE
+
+Included in MVP
+	•	User onboarding
+	•	Birth chart calculation
+	•	Daily AI horoscope
+	•	Basic compatibility scoring
+	•	Match list
+	•	1:1 chat
+	•	Natal chart viewer
+
+Excluded from MVP
+	•	Live astrologers
+	•	Advanced progressions
+	•	Community feed
+	•	Video chat
+	•	Creator marketplace
+
+⸻
+
+🚀 6. DEVELOPMENT ROADMAP
+
+⸻
+
+Phase 1 — Foundation (Weeks 1–4)
+	•	Monorepo setup
+	•	CI/CD baseline
+	•	User service
+	•	Auth system
+	•	Database schemas
+	•	Basic FastAPI scaffolding
+
+Exit Criteria
+	•	Users can register/login
+	•	Birth data stored
+
+⸻
+
+Phase 2 — Astrology Core (Weeks 5–8)
+	•	Swiss ephemeris integration
+	•	Natal chart engine
+	•	Transit calculator
+	•	Caching layer
+	•	Validation tests
+
+Exit Criteria
+	•	Accurate natal charts generated
+
+⸻
+
+Phase 3 — AI Content (Weeks 9–12)
+	•	Prompt system
+	•	Daily horoscope generator
+	•	Content caching
+	•	Background jobs
+	•	Cost controls
+
+Exit Criteria
+	•	Users receive daily AI horoscope
+
+⸻
+
+Phase 4 — Matching Engine (Weeks 13–16)
+	•	Compatibility algorithm
+	•	Candidate generation
+	•	Ranking system
+	•	Match storage
+
+Exit Criteria
+	•	Users see compatibility matches
+
+⸻
+
+Phase 5 — Social & Chat (Weeks 17–20)
+	•	WebSocket infra
+	•	Chat persistence queue
+	•	Match-based messaging
+	•	Notifications
+
+Exit Criteria
+	•	Real-time chat working
+
+⸻
+
+Phase 6 — Technical Tools (Weeks 21–24)
+	•	Chart wheel UI support
+	•	Aspect grid
+	•	Transit viewer
+	•	Performance optimization
+
+Exit Criteria
+	•	Power users can explore charts
+
+⸻
+
+💰 7. MONETIZATION STRATEGY
+
+Free Tier
+	•	Daily short horoscope
+	•	Limited matches
+	•	Basic chart
+
+Premium Tier
+	•	Deep AI readings
+	•	Unlimited matches
+	•	Advanced charts
+	•	Weekly reports
+	•	Priority ranking
+
+Future Revenue
+	•	Live astrologers
+	•	Super compatibility
+	•	Premium reports
+	•	API access
+
+⸻
+
+🧠 8. KEY COMPETITIVE ADVANTAGES
+	•	Proprietary astrology engine
+	•	AI-generated personalized content
+	•	Social compatibility graph
+	•	Technical astrology toolkit
+	•	Python-first ML-ready architecture
+	•	Modular monorepo design
